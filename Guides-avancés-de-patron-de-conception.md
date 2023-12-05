@@ -62,7 +62,7 @@ Les patrons de conception de création permettent de créer des objets de diffé
 
 ### Patron de conception de création : Singleton
 
-![Alt text](https://i.ibb.co/BN7BpCx/Capture-d-cran-2023-12-04-101648.png)
+![Alt text](https://refactoring.guru/images/patterns/content/singleton/singleton.png)
 
 #### Problème initial
 
@@ -73,7 +73,7 @@ Le patron Singleton permet de répondre à 2 problèmes :
 2. **Il permet de fournir un point d'accès global à cette instance.**
     Cela peut être utile dans le cas où l'on souhaite pouvoir accéder à une instance de classe depuis n'importe où dans le code. Par exemple, si l'on souhaite créer une classe qui permet de gérer les logs, on souhaite pouvoir accéder à cette instance depuis n'importe où dans le code pour pouvoir logger des informations.
 
-![Alt text](https://i.ibb.co/CKM9p4j/image.png)
+![Alt text](https://refactoring.guru/images/patterns/content/singleton/singleton-comic-1-fr.png)
 Le client ne sait pas qu'il travaille toujours avec la même instance de classe. Il pense qu'il travaille avec plusieurs instances de classe.
 
 #### Problème de responsabilité unique
@@ -137,7 +137,7 @@ int main()
 
 #### Problème initial
 
-![Alt text](https://i.ibb.co/9ZwbVKM/Capture-d-cran-2023-12-04-101845.png)
+![Alt text](https://refactoring.guru/images/patterns/diagrams/factory-method/problem1-fr.png)
 Imaginez nous avons un système logistique qui permet de gérer et que nous supposons initialement qu'un système de livraison par camion, par la suite quand nous voudrons ajouter un système de livraison par bateau, nous devrons modifier le code de notre système logistique. Cela passe par une refonte entière de toute la base de code. Cela peut être évité en utilisant le patron Factory.
 
 Le patron Factory permet de répondre à 2 problèmes :
@@ -145,16 +145,16 @@ Le patron Factory permet de répondre à 2 problèmes :
 1. **Il permet de créer des objets sans avoir à connaître leur type.**
     Cela peut être utile dans le cas où l'on souhaite créer des objets sans avoir à connaître leur type. Par exemple, si l'on souhaite créer des objets de type `Transport` sans avoir à connaître leur type concret (`Plane`, `Boat`, `Truck`, etc.).
 
-    ![Alt text](https://i.ibb.co/qsfXzZG/Capture-d-cran-2023-12-04-103552.png)
+    ![Alt text](https://refactoring.guru/images/patterns/diagrams/factory-method/solution1.png)
 
 2. **Il permet de créer des objets sans avoir à connaître leur implémentation.**
     Cela peut être utile dans le cas où l'on souhaite créer des objets sans avoir à connaître leur implémentation. Par exemple, si l'on souhaite créer des objets de type `Transport` et que l'on souhaite pouvoir changer l'implémentation de ces objets sans avoir à modifier le code qui les utilise.
 
-    ![Alt text](https://i.ibb.co/QMSFMnm/Capture-d-cran-2023-12-04-103523.png)
+    ![Alt text](https://refactoring.guru/images/patterns/diagrams/factory-method/solution2-fr.png)
 
 #### Exemple d'utilisation
 
-![Alt text](https://i.ibb.co/tBR8W5G/Capture-d-cran-2023-12-04-103619.png)
+![Alt text](https://refactoring.guru/images/patterns/diagrams/factory-method/solution3-fr.png)
 
 ```cpp
 #include <iostream>
@@ -299,7 +299,7 @@ Les patrons de conception structurels permettent de définir des relations entre
 
 ### Patron de conception structurel : Adapter
 
-![Alt text](https://i.ibb.co/zNjXRWh/image.png)
+![Alt text](https://refactoring.guru/images/patterns/content/adapter/adapter-fr.png)
 
 #### Problème initial
 
@@ -309,13 +309,13 @@ Le patron Adapter permet de répondre à 2 problèmes :
 1. **Il permet d'adapter une interface à une autre interface.**
     Cela peut être utile dans le cas où l'on souhaite adapter une interface à une autre interface. Par exemple, si l'on souhaite adapter une interface `Transport` à une interface `Vehicle`.
 
-![Alt text](https://i.ibb.co/BNGG6n5/image.png)
+![Alt text](https://refactoring.guru/images/patterns/diagrams/adapter/problem-fr.png)
 
 2. **Il permet d'adapter une implémentation à une autre implémentation.**
     Cela peut être utile dans le cas où l'on souhaite adapter une implémentation à une autre implémentation. Par exemple, si l'on souhaite adapter une implémentation `Truck` à une implémentation `Boat`.
 
 #### Exemple d'utilisation
-![Alt text](https://i.ibb.co/0QSr9H0/image.png)
+![Alt text](https://refactoring.guru/images/patterns/diagrams/adapter/solution-fr.png)
 
 ```cpp
 #include <iostream>
@@ -391,6 +391,8 @@ private:
 
 ### Patron de conception structurel : Bridge
 
+![alt_text](https://refactoring.guru/images/patterns/content/bridge/bridge.png)
+
 #### Problème initial
 
 1. **Il permet de séparer une abstraction de son implémentation.**
@@ -454,7 +456,11 @@ public:
 
 Dans le cas où nous avons plusieurs couleurs, nous allons devoir créer une classe pour chaque forme et chaque couleur. Cela peut vite devenir compliqué à maintenir.
 
+![alt_text](https://refactoring.guru/images/patterns/diagrams/bridge/problem-fr.png?id=d2e672a9422dedeb1a3f9de811ec60db)
+
 Nous créons alors une classe Color qui fera office de pont entre les formes et les couleurs.
+
+![alt_text](https://refactoring.guru/images/patterns/diagrams/bridge/solution-fr.png?id=87f747bd967a5d5c03de44a57539e262)
 
 ```cpp
 enum class ColorType
@@ -517,14 +523,21 @@ Les patrons de conception comportementaux permettent de définir des comportemen
 
 ### Patron de conception comportemental : Command
 
+![alt_text](https://refactoring.guru/images/patterns/content/command/command-fr.png)
+
 #### Problème initial
 
 Le patron Command permet de répondre à 2 problèmes :
 
 1. **Il permet de séparer la logique métier de l'invocation.**
     Cela peut être utile dans le cas où l'on souhaite séparer la logique métier de l'invocation. Par exemple, si l'on souhaite séparer la logique métier de l'invocation d'une commande.
+
+    ![alt_text](https://refactoring.guru/images/patterns/diagrams/command/problem1.png)
+
 2. **Il permet de créer des commandes complexes à partir de commandes simples.**
     Cela peut être utile dans le cas où l'on souhaite créer des commandes complexes à partir de commandes simples. Par exemple, si l'on souhaite créer une commande complexe à partir de plusieurs commandes simples.
+
+    ![alt_text](https://refactoring.guru/images/patterns/diagrams/command/problem2.png)
 
 #### Exemple d'utilisation
 
@@ -632,14 +645,18 @@ Ici nous avons une classe RemoteControl qui permet d'allumer et d'éteindre une 
 
 ### Patron de conception comportemental : Iterator
 
+![alt_text](https://refactoring.guru/images/patterns/content/iterator/iterator-en.png)
+
 #### Problème initial
 
 Le patron Iterator permet de répondre à 2 problèmes :
+- **Masquer la structure interne d'une collection.**
+    Cela peut être utile dans le cas où l'on souhaite masquer la structure interne d'une collection. Par exemple, si l'on souhaite masquer la structure interne d'un tableau.
+    ![alt_text](https://refactoring.guru/images/patterns/diagrams/iterator/problem1.png)
 
 - **Garantir un accès séquentiel aux éléments d'une collection.**
     Cela peut être utile dans le cas où l'on souhaite garantir un accès séquentiel aux éléments d'une collection. Par exemple, si l'on souhaite garantir un accès séquentiel aux éléments d'un tableau.
-- **Masquer la structure interne d'une collection.**
-    Cela peut être utile dans le cas où l'on souhaite masquer la structure interne d'une collection. Par exemple, si l'on souhaite masquer la structure interne d'un tableau.
+    ![alt_text](https://refactoring.guru/images/patterns/diagrams/iterator/problem2.png)
 
 #### Exemple d'utilisation
     
